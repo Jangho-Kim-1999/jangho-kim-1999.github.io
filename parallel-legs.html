@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim-to-real transfer for parallel-link legs — Jangho Kim</title>
+<meta name="description" content="A simpler leg model can reproduce the geometry of a parallel linkage and still get the motor torques wrong.">
+<meta name="author" content="Jangho Kim">
+<meta name="theme-color" content="#fdfcf9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sim-to-real transfer for parallel-link legs — Jangho Kim">
+<meta property="og:description" content="A simpler leg model can reproduce the geometry of a parallel linkage and still get the motor torques wrong.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top" class="study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="bar">
+<a class="identity" href="index.html#top"><img src="assets/mark.svg" alt="" width="40" height="28"><span>Jangho Kim</span></a>
+<nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#highlights">Highlights</a><a href="index.html#news">News</a><a href="index.html#research">Research</a></nav></div></header>
+<main id="main"><article class="content">
+    <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Dynamics</div>
+    <h1>Sim-to-real transfer for parallel-link legs</h1>
+    <p class="lede">A simpler leg model can reproduce the geometry of a parallel linkage and still get the motor torques wrong.</p>
+    <figure class="dual"><div class="pair"><video muted playsinline controls preload="metadata" aria-label="Hardware test of the two-joint leg" poster="assets/chirp-real.jpg" src="assets/chirp-real.mp4">Hardware test of the two-joint leg</video><video muted playsinline controls preload="metadata" aria-label="Simulated leg responding to a frequency sweep" poster="assets/chirp-sim.jpg" src="assets/chirp-sim.mp4">Simulated leg responding to a frequency sweep</video></div><figcaption>Frequency sweeps on the physical leg and its simulated counterpart. The two videos play independently.</figcaption></figure><h2>Why the linkage matters</h2><p>Two motors drive a closed chain in the physical leg. In a serial model, a change in one motor’s acceleration can produce the wrong torque at the other motor. Mapping velocities and torques through the Jacobian only accounts for part of this difference.</p><h2>What I worked on</h2><p>I compared the two mechanisms in the same joint coordinates and used frequency-response measurements to estimate inertia and friction. I helped test our simulator-side correction on a two-joint leg. The correction applies the missing coupling torques while keeping the serial model.</p><figure class=""><img class="" src="assets/parallel-method.png" alt="From a parallel linkage to a corrected serial leg model and hardware deployment." decoding="async"><figcaption>Frequency-response measurements inform the correction applied during policy training.</figcaption></figure><h2>From the bench to PRIME</h2><p>Against a baseline using Jacobian mapping alone, the corrected model reduced joint-angle RMSE by <b>80.9%</b> and torque RMSE by <b>82.1%</b> on the leg rig. Our team then transferred a learned policy to the quadruped without fine-tuning. The robot ran at 2.5 m/s and jumped 0.4 m.</p><figure class=""><img class="" src="assets/prime-gait.png" alt="Five frames of PRIME during a hardware run." decoding="async"><figcaption>PRIME during a hardware locomotion test.</figcaption></figure></article><section class="ref"><div class="section-title"><h2 class="label">Manuscript</h2></div><article class="citation" data-topic="Dynamics">
+      <div class="paper-title">Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization</div>
+      <div class="authors">Jinsong Hong, <b>Jangho Kim</b>, Jihwan Lee, Donghyun Kim, Sehoon Oh</div>
+      <div class="venue">IEEE/ASME Transactions on Mechatronics · Submitted</div>
+      <div class="publication-links"><a href="https://arxiv.org/abs/2608.01697">arXiv</a><details><summary>BibTeX</summary><div class="bib"><pre>@misc{hong2026parallellegs,
+  title = {{Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization}},
+  author = {Hong, Jinsong and Kim, Jangho and Lee, Jihwan and Kim, Donghyun and Oh, Sehoon},
+  year = {2026},
+  eprint = {2608.01697},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2608.01697}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article></section><nav aria-label="Project navigation" class="adjacent"><a href="index.html#highlights">All projects</a> <a href="time-step.html">Next · Large time steps</a></nav></main>
+<footer><span>© Jangho Kim</span><div><a href="mailto:janghokim1999@gmail.com">Email</a><a href="https://github.com/Jangho-Kim-1999">GitHub</a><a href="Jangho-Kim-CV.pdf">CV</a><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

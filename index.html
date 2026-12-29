@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jangho Kim — Robotics at DGIST</title>
+<meta name="description" content="Sim-to-real transfer, system identification and real-time control for legged robots. Research and engineering by Jangho Kim at DGIST.">
+<meta name="author" content="Jangho Kim">
+<meta name="theme-color" content="#fdfcf9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jangho Kim — Robotics at DGIST">
+<meta property="og:description" content="Sim-to-real transfer, system identification and real-time control for legged robots. Research and engineering by Jangho Kim at DGIST.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top" class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="bar">
+<a class="identity" href="#top"><img src="assets/mark.svg" alt="" width="40" height="28"><span>Jangho Kim</span></a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#news">News</a><a href="#research">Research</a></nav></div></header>
+<main id="main">
+<section id="about" class="intro" aria-labelledby="name">
+  <div class="hello">
+    <h1 id="name">Jangho Kim <span lang="ko">김장호</span></h1>
+    <a class="email" href="mailto:janghokim1999@gmail.com">janghokim1999@gmail.com</a>
+    <div class="contacts">
+      <a href="Jangho-Kim-CV.pdf">CV</a><a href="https://github.com/Jangho-Kim-1999">GitHub</a><a href="https://www.linkedin.com/in/jangho-kim-00082b380/">LinkedIn</a>
+    </div>
+  </div>
+  <img width="443" height="583" class="portrait" src="assets/jangho-kim.jpg" alt="Jangho Kim">
+  <div class="bio">
+    <p>I’m a master’s student in Artificial Intelligence at <a href="https://www.dgist.ac.kr/eng/">DGIST</a>. I work with Prof. Sehoon Oh in the <a href="https://sites.google.com/view/motion-control-lab/home">Motion Control Lab</a>.</p>
+    <p>I study sim-to-real transfer for legged robots. I use measurements from the test bench to improve robot simulations and write real-time control software for our quadruped, <a href="prime.html">PRIME</a>.</p>
+  </div>
+</section>
+<section id="highlights" aria-labelledby="high-title">
+  <div class="section-title"><h2 id="high-title" class="label">Highlights</h2><button class="motion" type="button" hidden>Pause videos</button></div>
+  <div class="works"><article class="entry parallel-legs">
+      <a href="parallel-legs.html" class="projectlink">
+        <div class="shot"><video muted playsinline data-loop loop preload="none" aria-label="Frequency sweep on a two-joint leg" poster="assets/chirp-real.jpg" src="assets/chirp-real.mp4">Frequency sweep on a two-joint leg</video></div>
+        <h3>Sim-to-real transfer for parallel-link legs</h3>
+        <p>Recovering the joint coupling lost when a simulator replaces a parallel linkage with a serial chain.</p>
+      </a>
+    </article><article class="entry time-step">
+      <a href="time-step.html" class="projectlink">
+        <div class="shot"><div class="pair"><img class="" src="assets/bench.jpg" alt="Single-joint hardware on the test bench" decoding="async"><img class="" src="assets/bench-sim.jpg" alt="The same joint in the simulator" decoding="async"></div></div>
+        <h3>Robot simulation at large time steps</h3>
+        <p>Matching joint motion and torque at larger time steps by tuning the simulated controller.</p>
+      </a>
+    </article><article class="entry prime">
+      <a href="prime.html" class="projectlink">
+        <div class="shot"><video muted playsinline data-loop loop preload="none" aria-label="PRIME on a control test stand" poster="assets/quadruped-bench.jpg" src="assets/quadruped-bench.mp4">PRIME on a control test stand</video></div>
+        <h3>Real-time software for DGIST PRIME</h3>
+        <p>Connecting operator commands, a learned walking policy and a 1 kHz motor loop on a 12-DoF quadruped.</p>
+      </a>
+    </article><article class="entry rumble">
+      <a href="rumble.html" class="projectlink">
+        <div class="shot"><img class="" src="assets/thermal-robot.png" alt="Body pitch of the quadruped in the RUMBLE model" decoding="async"></div>
+        <h3>RUMBLE · Heat-aware locomotion</h3>
+        <p>Teaching a quadruped to adjust its gait and posture as individual motors heat up.</p>
+      </a>
+    </article><article class="entry friction">
+      <a href="friction.html" class="projectlink">
+        <div class="shot"><div class="pair"><video muted playsinline data-loop loop preload="none" aria-label="A moving four-bar linkage" poster="assets/linkage-cad.jpg" src="assets/linkage-cad.mp4">A moving four-bar linkage</video><video muted playsinline data-loop loop preload="none" aria-label="A leg on a vertical test rig" poster="assets/linkage-jump.jpg" src="assets/linkage-jump.mp4">A leg on a vertical test rig</video></div></div>
+        <h3>Constraint-aware friction identification</h3>
+        <p>Tracing the friction measured at a motor back to the individual parts of a closed-chain leg.</p>
+      </a>
+    </article><article class="entry imu">
+      <a href="imu.html" class="projectlink">
+        <div class="shot"><img class="" src="assets/walk.jpg" alt="Quadruped walking sequence in MuJoCo" decoding="async"></div>
+        <h3>IMU bias compensation</h3>
+        <p>Using a force observer to reduce drift in the estimated position and velocity of a walking robot.</p>
+      </a>
+    </article></div>
+</section>
+<section id="news" aria-labelledby="news-title">
+  <div class="section-title"><h2 id="news-title" class="label">News</h2></div>
+  <ul class="news-list">
+    <li><time datetime="2026-10">Oct 2026</time><span>Our papers on <a href="rumble.html">RUMBLE</a> and <a href="prime.html">DGIST PRIME</a> were part of ICCAS 2026 in Sapporo.</span></li>
+    <li><time datetime="2026-08">Aug 2026</time><span>We shared a <a href="https://arxiv.org/abs/2608.01697">preprint</a> on modeling parallel-link legs for sim-to-real transfer.</span></li>
+    <li><time datetime="2026-07">Jul 2026</time><span>Our work on <a href="friction.html">friction identification</a> appeared at IEEE/ASME AIM 2026.</span></li>
+    <li><time datetime="2025-11">Nov 2025</time><span>I presented our work on <a href="imu.html">IMU bias compensation</a> at ICCAS in Incheon.</span></li>
+    <li><time datetime="2025-08">Aug 2025</time><span>I received a master’s research fellowship from the <a href="https://sites.google.com/view/motion-control-lab/news">National Research Foundation of Korea</a>.</span></li>
+  </ul>
+</section>
+<section id="research" aria-labelledby="research-title">
+  <div class="section-title"><h2 id="research-title" class="label">Research</h2></div>
+  <div class="filters" role="group" aria-label="Filter publications and manuscripts by topic" hidden><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="Dynamics">Dynamics</button><button type="button" aria-pressed="false" data-filter="Control">Control</button><button type="button" aria-pressed="false" data-filter="Learning">Learning</button></div>
+  <div class="paperlist"><article class="citation" data-topic="Dynamics">
+      <div class="paper-title"><a href="time-step.html">The Missing Key for Sim-to-Real Transfer: Efficiency–Fidelity Trade-off in Large-Time-Step Robot Simulation and a Convex Impedance Matching Solution</a></div>
+      <div class="authors"><b>Jangho Kim</b>, Changmin Lee, Jinsong Hong, Donghyun Kim, Sehoon Oh</div>
+      <div class="venue">ICRA 2027 · Submitted</div>
+      <div class="publication-links"><a href="time-step.html">Project</a></div>
+    </article><article class="citation" data-topic="Dynamics">
+      <div class="paper-title"><a href="parallel-legs.html">Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization</a></div>
+      <div class="authors">Jinsong Hong, <b>Jangho Kim</b>, Jihwan Lee, Donghyun Kim, Sehoon Oh</div>
+      <div class="venue">IEEE/ASME Transactions on Mechatronics · Submitted</div>
+      <div class="publication-links"><a href="parallel-legs.html">Project</a><a href="https://arxiv.org/abs/2608.01697">arXiv</a><details><summary>BibTeX</summary><div class="bib"><pre>@misc{hong2026parallellegs,
+  title = {{Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization}},
+  author = {Hong, Jinsong and Kim, Jangho and Lee, Jihwan and Kim, Donghyun and Oh, Sehoon},
+  year = {2026},
+  eprint = {2608.01697},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2608.01697}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article><article class="citation" data-topic="Learning">
+      <div class="paper-title"><a href="rumble.html">RUMBLE: Reinforcement Learning-Based Risk-Aware Unified Motor-Load Balancing and Locomotion Adaptation for Thermal Endurance in Quadruped Robots</a></div>
+      <div class="authors"><b>Jangho Kim</b>, Jinsong Hong, Sehoon Oh</div>
+      <div class="venue">ICCAS 2026</div>
+      <div class="publication-links"><a href="rumble.html">Project</a><a href="https://sites.google.com/view/motion-control-lab/publications/conference">Lab bibliography</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{kim2026rumble,
+  title = {{RUMBLE: Reinforcement Learning-Based Risk-Aware Unified Motor-Load Balancing and Locomotion Adaptation for Thermal Endurance in Quadruped Robots}},
+  author = {Kim, Jangho and Hong, Jinsong and Oh, Sehoon},
+  year = {2026},
+  booktitle = {International Conference on Control, Automation and Systems (ICCAS)}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article><article class="citation" data-topic="Control">
+      <div class="paper-title"><a href="prime.html">Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding</a></div>
+      <div class="authors">Jinsong Hong, <b>Jangho Kim</b>, Jihwan Lee, Dohoon Kim, Jaechan Lee, Sehoon Oh</div>
+      <div class="venue">ICCAS 2026</div>
+      <div class="publication-links"><a href="prime.html">Project</a><a href="https://sites.google.com/view/motion-control-lab/publications/conference">Lab bibliography</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{hong2026prime,
+  title = {{Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding}},
+  author = {Hong, Jinsong and Kim, Jangho and Lee, Jihwan and Kim, Dohoon and Lee, Jaechan and Oh, Sehoon},
+  year = {2026},
+  booktitle = {International Conference on Control, Automation and Systems (ICCAS)}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article><article class="citation" data-topic="Dynamics">
+      <div class="paper-title"><a href="friction.html">Constraint-Aware Friction Identification for Parallel Robot Legs: Toward More Physically Faithful Simulation</a></div>
+      <div class="authors">Jihwan Lee, <b>Jangho Kim</b>, Sehoon Oh</div>
+      <div class="venue">IEEE/ASME AIM 2026</div>
+      <div class="publication-links"><a href="friction.html">Project</a><a href="https://doi.org/10.1109/AIM65483.2026.11658308">DOI</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{lee2026friction,
+  title = {{Constraint-Aware Friction Identification for Parallel Robot Legs: Toward More Physically Faithful Simulation}},
+  author = {Lee, Jihwan and Kim, Jangho and Oh, Sehoon},
+  year = {2026},
+  booktitle = {IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)},
+  doi = {10.1109/AIM65483.2026.11658308}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article><article class="citation" data-topic="Control">
+      <div class="paper-title"><a href="imu.html">Robust State Estimation of Quadruped Robots via Force Observer-Based IMU Bias Compensation</a></div>
+      <div class="authors"><b>Jangho Kim</b>, Jihwan Lee, Jinsong Hong, Sehoon Oh</div>
+      <div class="venue">ICCAS 2025</div>
+      <div class="publication-links"><a href="imu.html">Project</a><a href="https://doi.org/10.23919/ICCAS66577.2025.11301365">DOI</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{kim2025imu,
+  title = {{Robust State Estimation of Quadruped Robots via Force Observer-Based IMU Bias Compensation}},
+  author = {Kim, Jangho and Lee, Jihwan and Hong, Jinsong and Oh, Sehoon},
+  year = {2025},
+  booktitle = {International Conference on Control, Automation and Systems (ICCAS)},
+  doi = {10.23919/ICCAS66577.2025.11301365}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article></div>
+</section>
+<section id="education">
+  <div class="section-title"><h2 class="label">Education</h2></div>
+  <dl class="schools">
+    <div><dt>DGIST</dt><dd>M.S. in Artificial Intelligence</dd><dd>Feb 2025 – Feb 2027 (expected)</dd></div>
+    <div><dt>Chungnam National University</dt><dd>B.S. in Mechanical Engineering</dd><dd>Mar 2018 – Feb 2025</dd></div>
+  </dl>
+</section></main>
+<footer><span>© Jangho Kim</span><div><a href="mailto:janghokim1999@gmail.com">Email</a><a href="https://github.com/Jangho-Kim-1999">GitHub</a><a href="Jangho-Kim-CV.pdf">CV</a><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

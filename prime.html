@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time software for DGIST PRIME — Jangho Kim</title>
+<meta name="description" content="On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.">
+<meta name="author" content="Jangho Kim">
+<meta name="theme-color" content="#fdfcf9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Real-time software for DGIST PRIME — Jangho Kim">
+<meta property="og:description" content="On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top" class="study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="bar">
+<a class="identity" href="index.html#top"><img src="assets/mark.svg" alt="" width="40" height="28"><span>Jangho Kim</span></a>
+<nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#highlights">Highlights</a><a href="index.html#news">News</a><a href="index.html#research">Research</a></nav></div></header>
+<main id="main"><article class="content">
+    <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Control</div>
+    <h1>Real-time software for DGIST PRIME</h1>
+    <p class="lede">On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.</p>
+    <figure class=""><video muted playsinline controls preload="metadata" aria-label="A control test with PRIME supported on a stand" poster="assets/quadruped-bench.jpg" src="assets/quadruped-bench.mp4">A control test with PRIME supported on a stand</video><figcaption>Testing leg motion on the bench before a free-standing run.</figcaption></figure><h2>My part in PRIME</h2><p>I developed the control GUI and a 100 Hz ROS 2 interface for joystick and operator commands. I integrated the interface with the team’s multithreaded C++ controller on the physical robot.</p><h2>Three update rates</h2><p>The interface sends commands every 10 ms. The learned policy computes joint targets every 20 ms, while the motor controller updates every millisecond. Separate threads let the motor loop continue between policy updates.</p><figure class=""><img class="" src="assets/prime.png" alt="The twelve-joint PRIME quadruped on the lab floor." decoding="async"><figcaption>DGIST PRIME, our 25 kg parallel-link quadruped.</figcaption></figure><h2>Hardware tests</h2><p>Our team trained the locomotion policy in Isaac Sim and deployed it on PRIME. We tested fast starts and stops with forward velocity commands up to <b>2.5 m/s</b>. The paper below covers the whole platform, including the mechanical design and policy.</p><figure class=""><img class="" src="assets/prime-gait.png" alt="Five frames of the quadruped moving across the lab." decoding="async"><figcaption>A sequence from the locomotion trials on hardware.</figcaption></figure></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Control">
+      <div class="paper-title">Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding</div>
+      <div class="authors">Jinsong Hong, <b>Jangho Kim</b>, Jihwan Lee, Dohoon Kim, Jaechan Lee, Sehoon Oh</div>
+      <div class="venue">ICCAS 2026</div>
+      <div class="publication-links"><a href="https://sites.google.com/view/motion-control-lab/publications/conference">Lab bibliography</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{hong2026prime,
+  title = {{Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding}},
+  author = {Hong, Jinsong and Kim, Jangho and Lee, Jihwan and Kim, Dohoon and Lee, Jaechan and Oh, Sehoon},
+  year = {2026},
+  booktitle = {International Conference on Control, Automation and Systems (ICCAS)}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article></section><nav aria-label="Project navigation" class="adjacent"><a href="index.html#highlights">All projects</a> <a href="rumble.html">Next · RUMBLE</a></nav></main>
+<footer><span>© Jangho Kim</span><div><a href="mailto:janghokim1999@gmail.com">Email</a><a href="https://github.com/Jangho-Kim-1999">GitHub</a><a href="Jangho-Kim-CV.pdf">CV</a><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

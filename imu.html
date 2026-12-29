@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMU bias compensation — Jangho Kim</title>
+<meta name="description" content="A small accelerometer offset can accumulate into a large position error over a minute of walking.">
+<meta name="author" content="Jangho Kim">
+<meta name="theme-color" content="#fdfcf9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IMU bias compensation — Jangho Kim">
+<meta property="og:description" content="A small accelerometer offset can accumulate into a large position error over a minute of walking.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top" class="study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="bar">
+<a class="identity" href="index.html#top"><img src="assets/mark.svg" alt="" width="40" height="28"><span>Jangho Kim</span></a>
+<nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#highlights">Highlights</a><a href="index.html#news">News</a><a href="index.html#research">Research</a></nav></div></header>
+<main id="main"><article class="content">
+    <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Control</div>
+    <h1>IMU bias compensation</h1>
+    <p class="lede">A small accelerometer offset can accumulate into a large position error over a minute of walking.</p>
+    <figure class=""><img class="" src="assets/walk.jpg" alt="A sequence of simulated quadruped positions on level ground." decoding="async"><figcaption>The 60-second flat-ground walking test in MuJoCo.</figcaption></figure><h2>Two views of acceleration</h2><p>We used a force observer to estimate the acceleration of the robot’s base from its dynamics. A Kalman filter compares this estimate with the inertial measurement, allowing it to correct for accelerometer bias.</p><h2>A minute of walking</h2><p>We simulated a 60-second walk in MuJoCo with two IMU noise and bias profiles. We used simulator ground truth for orientation and contacts to isolate the effect of acceleration bias.</p><figure class=""><img class="" src="assets/imu.png" alt="The compensated estimate stays closer to the reference height than the uncorrected estimate." decoding="async"><figcaption>Base height (m) over time (s) for IMU A. Blue marks the reference, green the baseline and orange the corrected estimate.</figcaption></figure><h2>Where it helped</h2><p>With the higher-bias sensor model, compensation reduced position RMSE from <b>0.9335 m to 0.7158 m</b>. The velocity error also decreased, from 0.0824 m/s to 0.0759 m/s. Both results come from simulation.</p><figure class=""><table class="errors"><thead><tr><th>IMU model</th><th>Baseline</th><th>Compensated</th></tr></thead><tbody><tr><th>A</th><td>0.8222 m</td><td>0.7161 m</td></tr><tr><th>B</th><td>0.9335 m</td><td>0.7158 m</td></tr></tbody></table><figcaption>Base position RMSE over the full walk for the two sensor models.</figcaption></figure></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Control">
+      <div class="paper-title">Robust State Estimation of Quadruped Robots via Force Observer-Based IMU Bias Compensation</div>
+      <div class="authors"><b>Jangho Kim</b>, Jihwan Lee, Jinsong Hong, Sehoon Oh</div>
+      <div class="venue">ICCAS 2025</div>
+      <div class="publication-links"><a href="https://doi.org/10.23919/ICCAS66577.2025.11301365">DOI</a><details><summary>BibTeX</summary><div class="bib"><pre>@inproceedings{kim2025imu,
+  title = {{Robust State Estimation of Quadruped Robots via Force Observer-Based IMU Bias Compensation}},
+  author = {Kim, Jangho and Lee, Jihwan and Hong, Jinsong and Oh, Sehoon},
+  year = {2025},
+  booktitle = {International Conference on Control, Automation and Systems (ICCAS)},
+  doi = {10.23919/ICCAS66577.2025.11301365}
+}</pre><button type="button" class="copy" hidden>Copy BibTeX</button></div></details></div>
+    </article></section><nav aria-label="Project navigation" class="adjacent"><a href="index.html#highlights">All projects</a> <a href="parallel-legs.html">Next · Parallel-link legs</a></nav></main>
+<footer><span>© Jangho Kim</span><div><a href="mailto:janghokim1999@gmail.com">Email</a><a href="https://github.com/Jangho-Kim-1999">GitHub</a><a href="Jangho-Kim-CV.pdf">CV</a><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
