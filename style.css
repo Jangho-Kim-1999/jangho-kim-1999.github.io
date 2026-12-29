@@ -193,3 +193,34 @@ figure figcaption{font-size:.92rem;color:var(--quiet);line-height:1.48;margin-to
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.mast,footer,.filters,.motion,.adjacent{display:none}.entry,.citation,figure{break-inside:avoid}body{background:white}}
+/* Keep the hardware and the model in view, including when playback is paused. */
+.sweeps{display:grid;grid-template-columns:58fr 42fr;position:absolute;inset:0;background:#000}
+.sweeps>div{position:relative;overflow:hidden;min-width:0}
+.sweeps video{position:absolute;width:100%;max-width:none;height:100%;object-fit:cover;object-position:30% 50%}
+.sweeps>div+div video{object-position:40% 50%;transform:scale(1.2)}
+.sweeps span{position:absolute;inset:auto 0 0;color:white;padding:1.4rem .8rem .55rem;font: .8125rem/1.3 var(--mono);background:linear-gradient(transparent,#000b);text-shadow:0 1px 3px #000a}
+.entry p b{color:var(--text);font-weight:600;white-space:nowrap}
+.entry p{text-wrap:pretty}
+.findings{border-bottom:1px solid var(--rule)}
+.findings div{display:grid;grid-template-columns:8.7rem 1fr;align-items:baseline;gap:1rem;padding:1.12rem 0;border-top:1px solid var(--rule)}
+.findings dt{font:1.23rem/1.35 var(--book);letter-spacing:-.02em}
+.findings dd{font-size:1.03rem;line-height:1.61;letter-spacing:-.006em;color:#393b36;text-wrap:pretty}
+.findings b{color:var(--text);font-weight:600}
+.content .supplement{margin-top:1.7rem}
+.supplement summary{display:inline-flex;align-items:center;min-height:2.75rem;gap:.6rem;cursor:pointer;list-style:none;text-decoration:none;font-size:1rem}
+.supplement summary:before{content:"+";font:1.2rem/1 var(--mono)}
+.supplement[open] summary:before{content:"−"}
+.supplement summary:hover{text-decoration:underline}
+.content .supplement figure{margin-top:.8rem}
+.content .dual{margin-bottom:1.4rem}
+@media(max-width:640px){
+  .findings div{display:block;padding:1rem 0}
+  .findings dt{font-size:1.21rem;margin-bottom:.25rem}
+  .findings dd{font-size:1rem}
+  .sweeps span{padding-inline:.65rem}
+  .dual .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+  .dual .pair video{aspect-ratio:1;object-fit:cover}
+  .dual .pair video:first-child{object-position:30% 50%}
+  .dual .pair video:last-child{object-position:40% 50%}
+}
+@media(max-width:355px){.sweeps span{font-size:.75rem}}

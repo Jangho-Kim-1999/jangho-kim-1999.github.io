@@ -11,7 +11,7 @@
 <meta property="og:title" content="Jangho Kim — Robotics at DGIST">
 <meta property="og:description" content="Sim-to-real transfer, system identification and real-time control for legged robots. Research and engineering by Jangho Kim at DGIST.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="site.js" defer></script>
 </head>
 <body id="top" class="home">
@@ -38,39 +38,39 @@
   <div class="section-title"><h2 id="high-title" class="label">Highlights</h2><button class="motion" type="button" hidden>Pause videos</button></div>
   <div class="works"><article class="entry parallel-legs">
       <a href="parallel-legs.html" class="projectlink">
-        <div class="shot"><video muted playsinline data-loop loop preload="none" aria-label="Frequency sweep on a two-joint leg" poster="assets/chirp-real.jpg" src="assets/chirp-real.mp4">Frequency sweep on a two-joint leg</video></div>
+        <div class="shot"><div class="sweeps"><div><video muted playsinline data-loop loop preload="none" aria-label="Frequency sweep on the physical two-joint leg" poster="assets/chirp-real.jpg" src="assets/chirp-real.mp4">Frequency sweep on the physical two-joint leg</video><span>Hardware</span></div><div><video muted playsinline data-loop loop preload="none" aria-label="Frequency sweep on the simulated leg" poster="assets/chirp-sim.jpg" src="assets/chirp-sim.mp4">Frequency sweep on the simulated leg</video><span>Simulation</span></div></div></div>
         <h3>Sim-to-real transfer for parallel-link legs</h3>
-        <p>Recovering the joint coupling lost when a simulator replaces a parallel linkage with a serial chain.</p>
+        <p>I traced errors in simulated torque to missing hip–knee coupling. Our correction cut torque RMSE by <b>82.1%</b> on the test rig.</p>
       </a>
     </article><article class="entry time-step">
       <a href="time-step.html" class="projectlink">
         <div class="shot"><div class="pair"><img class="" src="assets/bench.jpg" alt="Single-joint hardware on the test bench" decoding="async"><img class="" src="assets/bench-sim.jpg" alt="The same joint in the simulator" decoding="async"></div></div>
         <h3>Robot simulation at large time steps</h3>
-        <p>Matching joint motion and torque at larger time steps by tuning the simulated controller.</p>
+        <p>I tuned simulated PD gains using measured joint responses. Across 27 conditions, torque RMSE fell by <b>37.2%</b> on average.</p>
       </a>
     </article><article class="entry prime">
       <a href="prime.html" class="projectlink">
         <div class="shot"><video muted playsinline data-loop loop preload="none" aria-label="PRIME on a control test stand" poster="assets/quadruped-bench.jpg" src="assets/quadruped-bench.mp4">PRIME on a control test stand</video></div>
         <h3>Real-time software for DGIST PRIME</h3>
-        <p>Connecting operator commands, a learned walking policy and a 1 kHz motor loop on a 12-DoF quadruped.</p>
+        <p>I built PRIME’s control GUI and the <b>100 Hz ROS 2</b> interface that sends operator commands to its C++ controller.</p>
       </a>
     </article><article class="entry rumble">
       <a href="rumble.html" class="projectlink">
         <div class="shot"><img class="" src="assets/thermal-robot.png" alt="Body pitch of the quadruped in the RUMBLE model" decoding="async"></div>
         <h3>RUMBLE · Heat-aware locomotion</h3>
-        <p>Teaching a quadruped to adjust its gait and posture as individual motors heat up.</p>
+        <p>I studied how gait changes unload a hot motor. In simulation, the right rear knee drew <b>50% less current</b>.</p>
       </a>
     </article><article class="entry friction">
       <a href="friction.html" class="projectlink">
         <div class="shot"><div class="pair"><video muted playsinline data-loop loop preload="none" aria-label="A moving four-bar linkage" poster="assets/linkage-cad.jpg" src="assets/linkage-cad.mp4">A moving four-bar linkage</video><video muted playsinline data-loop loop preload="none" aria-label="A leg on a vertical test rig" poster="assets/linkage-jump.jpg" src="assets/linkage-jump.mp4">A leg on a vertical test rig</video></div></div>
         <h3>Constraint-aware friction identification</h3>
-        <p>Tracing the friction measured at a motor back to the individual parts of a closed-chain leg.</p>
+        <p>I co-authored a study on joint and transmission friction. Our model cut hip friction torque RMSE by <b>19.36%</b>.</p>
       </a>
     </article><article class="entry imu">
       <a href="imu.html" class="projectlink">
         <div class="shot"><img class="" src="assets/walk.jpg" alt="Quadruped walking sequence in MuJoCo" decoding="async"></div>
         <h3>IMU bias compensation</h3>
-        <p>Using a force observer to reduce drift in the estimated position and velocity of a walking robot.</p>
+        <p>I used a force observer to correct accelerometer bias. In a simulated walk, position RMSE fell from <b>0.93 to 0.72 m</b>.</p>
       </a>
     </article></div>
 </section>

@@ -9,60 +9,60 @@ github = 'https://github.com/Jangho-Kim-1999'
 linkedin = 'https://www.linkedin.com/in/jangho-kim-00082b380/'
 projects = [
 dict(id='parallel-legs', title='Sim-to-real transfer for parallel-link legs', short='Parallel-link legs', topic='Dynamics',
-lead='A simpler leg model can reproduce the geometry of a parallel linkage and still get the motor torques wrong.',
-blurb='Recovering the joint coupling lost when a simulator replaces a parallel linkage with a serial chain.',
+lead='I analyzed the dynamics of a parallel-link leg and helped test our simulator’s torque correction on hardware.',
+blurb='I traced errors in simulated torque to missing hip–knee coupling. Our correction cut torque RMSE by <b>82.1%</b> on the test rig.',
 paper='Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization',
 authors='Jinsong Hong, Jangho Kim, Jihwan Lee, Donghyun Kim, Sehoon Oh',
 venue='IEEE/ASME Transactions on Mechatronics', status='Submitted', ref=('arXiv', 'https://arxiv.org/abs/2608.01697'),
 detail=[
-('Why the linkage matters','Two motors drive a closed chain in the physical leg. In a serial model, a change in one motor’s acceleration can produce the wrong torque at the other motor. Mapping velocities and torques through the Jacobian only accounts for part of this difference.'),
-('What I worked on','I compared the two mechanisms in the same joint coordinates and used frequency-response measurements to estimate inertia and friction. I helped test our simulator-side correction on a two-joint leg. The correction applies the missing coupling torques while keeping the serial model.'),
-('From the bench to PRIME','Against a baseline using Jacobian mapping alone, the corrected model reduced joint-angle RMSE by <b>80.9%</b> and torque RMSE by <b>82.1%</b> on the leg rig. Our team then transferred a learned policy to the quadruped without fine-tuning. The robot ran at 2.5 m/s and jumped 0.4 m.')]),
+    ('Dynamics', 'I compared the four-bar leg and its serial model in the same joint coordinates. This revealed a missing term linking hip acceleration to knee torque.'),
+    ('Identification', 'I measured frequency responses to estimate motor inertia, friction and linkage inertia. We used these estimates to restore the missing torque in simulation.'),
+    ('Bench test', 'I helped compare simulated angles and torques with hardware measurements. Compared with Jacobian mapping alone, our correction reduced joint-angle RMSE by <b>80.9%</b> and torque RMSE by <b>82.1%</b>.')]),
 dict(id='time-step', title='Robot simulation at large time steps', short='Large time steps', topic='Dynamics',
-lead='How far can I increase the time step before simulated joint motion and motor torque stop matching the hardware?',
-blurb='Matching joint motion and torque at larger time steps by tuning the simulated controller.',
+lead='I developed a method for tuning PD gains so simulated joints reproduce hardware motion and torque at larger time steps.',
+blurb='I tuned simulated PD gains using measured joint responses. Across 27 conditions, torque RMSE fell by <b>37.2%</b> on average.',
 paper='The Missing Key for Sim-to-Real Transfer: Efficiency–Fidelity Trade-off in Large-Time-Step Robot Simulation and a Convex Impedance Matching Solution',
 authors='Jangho Kim, Changmin Lee, Jinsong Hong, Donghyun Kim, Sehoon Oh',venue='ICRA 2027',status='Submitted',
 detail=[
-('The test','I drove a single physical joint through a sweep of frequencies and repeated the command in simulation. Increasing the simulation time step introduced oscillations that were absent on the bench. I wanted a faster simulation that still predicted the torque required for the motion.'),
-('What I changed','I kept the measured inertia and damping fixed. I then formulated a convex optimization problem to choose the simulator’s proportional and derivative gains from the measured closed-loop frequency response.'),
-('Results across 27 conditions','I tested three time steps and nine gain combinations per step. Relative to a baseline that retunes inertia and damping, my method reduced torque RMSE by <b>37.2%</b> on average. Mean joint-angle RMSE was <b>0.61°</b>. The experiment measured command tracking. Matching the response to external contact remains an open question.')]),
+    ('Bench test', 'I swept the command frequency on a physical joint. At larger time steps, the simulation oscillated even when the hardware did not.'),
+    ('Gain tuning', 'I used convex optimization to match the measured closed-loop response by adjusting the simulated PD gains. I kept inertia and damping fixed.'),
+    ('Results', 'Across <b>27 conditions</b>, the method reduced torque RMSE by <b>37.2%</b> on average compared with retuning inertia and damping. Mean joint-angle RMSE was <b>0.61°</b>.')]),
 dict(id='prime', title='Real-time software for DGIST PRIME', short='DGIST PRIME', topic='Control',
-lead='On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.',
-blurb='Connecting operator commands, a learned walking policy and a 1 kHz motor loop on a 12-DoF quadruped.',
+lead='I built the control GUI and ROS 2 interface for PRIME, our 25 kg, 12-joint quadruped.',
+blurb='I built PRIME’s control GUI and the <b>100 Hz ROS 2</b> interface that sends operator commands to its C++ controller.',
 paper='Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding',
 authors='Jinsong Hong, Jangho Kim, Jihwan Lee, Dohoon Kim, Jaechan Lee, Sehoon Oh',venue='ICCAS 2026',ref=('Lab bibliography',conference),
 detail=[
-('My part in PRIME','I developed the control GUI and a 100 Hz ROS 2 interface for joystick and operator commands. I integrated the interface with the team’s multithreaded C++ controller on the physical robot.'),
-('Three update rates','The interface sends commands every 10 ms. The learned policy computes joint targets every 20 ms, while the motor controller updates every millisecond. Separate threads let the motor loop continue between policy updates.'),
-('Hardware tests','Our team trained the locomotion policy in Isaac Sim and deployed it on PRIME. We tested fast starts and stops with forward velocity commands up to <b>2.5 m/s</b>. The paper below covers the whole platform, including the mechanical design and policy.')]),
+    ('Operator input', 'I routed joystick and GUI commands through a <b>100 Hz</b> ROS 2 interface on the robot.'),
+    ('Integration', 'I connected the interface to our multithreaded C++ controller. Separate threads let the motors run at <b>1 kHz</b> while the walking policy updated joint targets at <b>50 Hz</b>.'),
+    ('Hardware tests', 'Our team deployed the policy trained in Isaac Sim and tested rapid starts and stops with speed commands up to <b>2.5 m/s</b>.')]),
 dict(id='rumble',title='RUMBLE · Heat-aware locomotion',short='RUMBLE',topic='Learning',
-lead='What should a quadruped change about its gait when one knee motor is running hotter than the others?',
-blurb='Teaching a quadruped to adjust its gait and posture as individual motors heat up.',
+lead='I studied how a quadruped can shift load away from an overheating motor by changing its posture and gait.',
+blurb='I studied how gait changes unload a hot motor. In simulation, the right rear knee drew <b>50% less current</b>.',
 paper='RUMBLE: Reinforcement Learning-Based Risk-Aware Unified Motor-Load Balancing and Locomotion Adaptation for Thermal Endurance in Quadruped Robots',
 authors='Jangho Kim, Jinsong Hong, Sehoon Oh', venue='ICCAS 2026',ref=('Lab bibliography',conference),
 detail=[
-('Changing the gait','We first trained a policy to walk with different body angles, step frequencies and foot contact durations. We then froze it and trained a second policy that reads the motor temperatures and chooses how the robot should walk.'),
-('One hot knee','In a simulated trial with a hot right rear knee, the current at that joint fell by <b>50.0%</b> and its RMS torque fell by <b>52.8%</b> relative to the same joint under normal initial temperatures.'),
-('When all motors start hot','Raising every motor’s initial temperature from 70 °C to 110 °C in simulation reduced mean current by 11.4% and RMS torque by 15.7%. The robot followed its commanded velocity less closely. These tests quantify a trade-off between actuator effort and tracking accuracy.')]),
+    ('Policy design', 'We trained a walking policy, then fixed its weights. A second policy used motor temperatures to adjust body pitch, step frequency and ground contact time.'),
+    ('One hot knee', 'When only the right rear knee started hot in simulation, it drew <b>50% less current</b> and produced <b>52.8% less RMS torque</b> than the same knee in the normal-temperature trial.'),
+    ('All motors hot', 'Raising all initial temperatures from 70 °C to 110 °C reduced mean current by <b>11.4%</b>. The robot followed speed commands less accurately.')]),
 dict(id='friction',title='Constraint-aware friction identification',short='Friction identification',topic='Dynamics',
-lead='A motor on a parallel leg feels friction from its own shaft, the passive joints and the transmission.',
-blurb='Tracing the friction measured at a motor back to the individual parts of a closed-chain leg.',
+lead='I co-authored a study on how the joints and transmission of a parallel leg contribute to the friction measured at its motors.',
+blurb='I co-authored a study on joint and transmission friction. Our model cut hip friction torque RMSE by <b>19.36%</b>.',
 paper='Constraint-Aware Friction Identification for Parallel Robot Legs: Toward More Physically Faithful Simulation',
 authors='Jihwan Lee, Jangho Kim, Sehoon Oh',venue='IEEE/ASME AIM 2026',ref=('DOI','https://doi.org/10.1109/AIM65483.2026.11658308'),
 detail=[
-('What the motor measures','A single friction curve fitted at the motor mixes several sources of resistance. The constraints of the linkage determine how motion at passive joints contributes to the torque measured at each actuator.'),
-('Separating the components','We used the closed-chain velocity relationships to express active-joint, passive-joint and transmission friction in the motor coordinates. We checked the decomposition by reconstructing the measured friction curves at the hip and knee.'),
-('Reconstruction accuracy','At the hip, friction prediction RMSE was <b>19.36% lower</b> than with a direct Stribeck curve fit. At the knee, the two fits differed by only 0.213 mN·m in RMSE. The decomposition also tells us where the resistance comes from.')]),
+    ('Model', 'We used the linkage’s velocity constraints to express friction from the actuated joints, passive joints and transmission in motor coordinates.'),
+    ('Experiment', 'We swept joint speeds from 0.01 to 2 rad/s and recorded position, velocity and torque at <b>1 kHz</b>. We then reconstructed the hip and knee friction curves.'),
+    ('Results', 'Compared with a direct Stribeck fit, our model reduced hip friction torque RMSE by <b>19.36%</b>. At the knee, the two estimates differed by just 0.213 mN·m in RMSE.')]),
 dict(id='imu',title='IMU bias compensation',short='IMU bias compensation',topic='Control',
-lead='A small accelerometer offset can accumulate into a large position error over a minute of walking.',
-blurb='Using a force observer to reduce drift in the estimated position and velocity of a walking robot.',
+lead='I combined a force observer with a Kalman filter to reduce drift in a walking robot’s estimated position and velocity.',
+blurb='I used a force observer to correct accelerometer bias. In a simulated walk, position RMSE fell from <b>0.93 to 0.72 m</b>.',
 paper='Robust State Estimation of Quadruped Robots via Force Observer-Based IMU Bias Compensation',
 authors='Jangho Kim, Jihwan Lee, Jinsong Hong, Sehoon Oh',venue='ICCAS 2025',ref=('DOI','https://doi.org/10.23919/ICCAS66577.2025.11301365'),
 detail=[
-('Two views of acceleration','We used a force observer to estimate the acceleration of the robot’s base from its dynamics. A Kalman filter compares this estimate with the inertial measurement, allowing it to correct for accelerometer bias.'),
-('A minute of walking','We simulated a 60-second walk in MuJoCo with two IMU noise and bias profiles. We used simulator ground truth for orientation and contacts to isolate the effect of acceleration bias.'),
-('Where it helped','With the higher-bias sensor model, compensation reduced position RMSE from <b>0.9335 m to 0.7158 m</b>. The velocity error also decreased, from 0.0824 m/s to 0.0759 m/s. Both results come from simulation.')])]
+    ('Estimation', 'I used the robot’s dynamics to estimate base acceleration. The filter compared that estimate with the IMU reading to track accelerometer bias.'),
+    ('Simulation', 'We tested two IMU models during a <b>60-second walk</b> in MuJoCo. We used ground-truth orientation and contact states to isolate the effect of bias.'),
+    ('Results', 'With the higher-bias IMU, position RMSE fell from <b>0.934 to 0.716 m</b>. Velocity RMSE fell from 0.0824 to 0.0759 m/s.')])]
 byid = {p['id']:p for p in projects}
 def a(url, label):
     return f'<a href="{escape(url,quote=True)}">{label}</a>'
@@ -81,8 +81,15 @@ def headline(word):
     return f'<h2 class="label">{word}</h2>'
 def bench():
     return pair(img('bench.jpg','Single-joint hardware on the test bench'),img('bench-sim.jpg','The same joint in the simulator'))
+def sweeps(preview=False):
+    real = clip('chirp-real', 'Frequency sweep on the physical two-joint leg', preview)
+    sim = clip('chirp-sim', 'Frequency sweep on the simulated leg', preview)
+    if not preview:
+        return pair(real, sim)
+    return (f'<div class="sweeps"><div>{real}<span>Hardware</span></div>'
+            f'<div>{sim}<span>Simulation</span></div></div>')
 def thumb(k):
-    if k=='parallel-legs':return clip('chirp-real','Frequency sweep on a two-joint leg',True)
+    if k=='parallel-legs':return sweeps(True)
     if k=='time-step':return bench()
     if k=='prime':return clip('quadruped-bench','PRIME on a control test stand',True)
     if k=='rumble':return img('thermal-robot.png','Body pitch of the quadruped in the RUMBLE model')
@@ -142,7 +149,7 @@ def layout(title,description,contents,home=False):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="site.js" defer></script>
 </head>
 <body id="top" class="{'home' if home else 'study'}">
@@ -211,36 +218,45 @@ def heatmap():
     return figure('<div class="heatmaps">'+tables+'</div>','Torque RMSE reduction (%) relative to the parameter-tuning baseline. Each table uses a different time step. Columns vary the physical joint’s proportional gain, rows its derivative gain.','datafig')
 def projectfigures(k):
     if k=='time-step':
-        return [figure(bench(),'The physical joint (left) and its simulation model (right).','compare'),figure(img('timestep-method.png','Measured motor response used first for system identification and then for impedance matching.'),'I identify the physical parameters first, then tune the simulated feedback gains.'),heatmap()]
+        return [figure(bench(),'Single-joint test rig (left) and simulation model (right).','compare'),figure(img('timestep-method.png','Measured motor response used first for system identification and then for impedance matching.'),'I identify the physical parameters first, then tune the simulated feedback gains.'),heatmap()]
     if k=='parallel-legs':
-        return [figure(pair(clip('chirp-real','Hardware test of the two-joint leg'),clip('chirp-sim','Simulated leg responding to a frequency sweep')),'Frequency sweeps on the physical leg and its simulated counterpart. The two videos play independently.','dual'),
-        figure(img('parallel-method.png','From a parallel linkage to a corrected serial leg model and hardware deployment.'),'Frequency-response measurements inform the correction applied during policy training.'),
-        figure(img('prime-gait.png','Five frames of PRIME during a hardware run.'),'PRIME during a hardware locomotion test.')]
+        return [figure(sweeps(),'Separate frequency sweeps on the physical leg and its simulation model.','dual'),
+        figure(img('parallel-method.png','From a parallel linkage to a corrected serial leg model and hardware deployment.'),'The simulator corrected the torque at each joint during policy training.'),
+        figure(img('prime-gait.png','Five frames of PRIME during a hardware run.'),'Our team deployed the policy without fine-tuning. PRIME ran at <b>2.5 m/s</b> and jumped <b>0.4 m</b> in separate trials.')]
     if k=='prime':
-        return [figure(clip('quadruped-bench','A control test with PRIME supported on a stand'),'Testing leg motion on the bench before a free-standing run.'),
-        figure(img('prime.png','The twelve-joint PRIME quadruped on the lab floor.'),'DGIST PRIME, our 25 kg parallel-link quadruped.'),
+        return [figure(clip('quadruped-bench','A control test with PRIME supported on a stand'),'Testing leg commands with PRIME supported on a stand.'),
+        figure(img('prime.png','The twelve-joint PRIME quadruped on the lab floor.'),'DGIST PRIME on the lab floor.'),
         figure(img('prime-gait.png','Five frames of the quadruped moving across the lab.'),'A sequence from the locomotion trials on hardware.')]
     if k=='rumble':
         return [figure(img('thermal-model.png','Thermal locomotion modulator and a fixed base locomotion policy.'),'Motor temperatures feed into a high-level policy that selects posture and gait parameters.'),
         figure(img('rumble.png','Current and torque fall as initial motor temperature increases, while tracking error rises.'),'Current, RMS torque and locomotion commands across the simulated temperature sweep.'),'']
     if k=='friction':
-        return [figure(pair(clip('linkage-cad','Kinematics of the parallel linkage'),clip('linkage-jump','A guided single-leg hop on a test stand')),'A model of the linkage and a guided hop on a leg test stand. These clips show the mechanism. Friction was measured separately using velocity sweeps.','rig'),
-        figure(img('chirp.png','Joint velocity commands, friction torque and sweep speed plotted against time.'),'We swept joint speeds from 0.01 to 2 rad/s and recorded position, velocity and torque at 1 kHz.','narrow'),'']
+        return [figure(pair(clip('linkage-cad','Kinematics of the parallel linkage'),clip('linkage-jump','A guided single-leg hop on a test stand')),'Linkage motion and a guided hop. We measured friction in a separate velocity sweep.','rig'),
+        figure(img('chirp.png','Joint velocity commands, friction torque and sweep speed plotted against time.'),'Commanded joint velocity and measured friction torque during a sweep.','narrow'),'']
     return [figure(img('walk.jpg','A sequence of simulated quadruped positions on level ground.'),'The 60-second flat-ground walking test in MuJoCo.'),
     figure(img('imu.png','The compensated estimate stays closer to the reference height than the uncorrected estimate.'),'Base height (m) over time (s) for IMU A. Blue marks the reference, green the baseline and orange the corrected estimate.'),
     figure('<table class="errors"><thead><tr><th>IMU model</th><th>Baseline</th><th>Compensated</th></tr></thead><tbody><tr><th>A</th><td>0.8222 m</td><td>0.7161 m</td></tr><tr><th>B</th><td>0.9335 m</td><td>0.7158 m</td></tr></tbody></table>','Base position RMSE over the full walk for the two sensor models.')]
 def projectpage(i,p):
     k=p['id']
     visuals=projectfigures(k)
+    if k=='friction':
+        visuals[0], visuals[1] = visuals[1], visuals[0]
     text=f'''<article class="content">
     <div class="crumb">{a('index.html#highlights','Highlights')} <span>/</span> {p['topic']}</div>
     <h1>{p['title']}</h1>
     <p class="lede">{p['lead']}</p>
     {visuals[0]}'''
-    for n,(head,para) in enumerate(p['detail']):
-        text+=f'<h2>{head}</h2><p>{para}</p>'
-        if n==1:text+=visuals[1]
-        if n==2:text+=visuals[2]
+    text+='<dl class="findings">'
+    for head,para in p['detail']:
+        text+=f'<div><dt>{head}</dt><dd>{para}</dd></div>'
+    text+='</dl>'
+    if k=='rumble':
+        text+=visuals[1]
+    else:
+        text+=visuals[2]
+        extra={'parallel-legs':'Simulation method', 'time-step':'Gain optimization method',
+               'prime':'Robot photograph', 'friction':'Leg mechanism in motion', 'imu':'Base height over time'}[k]
+        text+=f'<details class="supplement"><summary>{extra}</summary>{visuals[1]}</details>'
     text+='</article><section class="ref"><div class="section-title">'+headline('Related paper' if 'status' not in p else 'Manuscript')+'</div>'+citation(p,True)+'</section>'
     other=projects[(i+1)%len(projects)]
     text+=f'<nav aria-label="Project navigation" class="adjacent">{a("index.html#highlights","All projects")} {a(other["id"]+".html","Next · "+other["short"])}</nav>'

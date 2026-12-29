@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constraint-aware friction identification — Jangho Kim</title>
-<meta name="description" content="A motor on a parallel leg feels friction from its own shaft, the passive joints and the transmission.">
+<meta name="description" content="I co-authored a study on how the joints and transmission of a parallel leg contribute to the friction measured at its motors.">
 <meta name="author" content="Jangho Kim">
 <meta name="theme-color" content="#fdfcf9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Constraint-aware friction identification — Jangho Kim">
-<meta property="og:description" content="A motor on a parallel leg feels friction from its own shaft, the passive joints and the transmission.">
+<meta property="og:description" content="I co-authored a study on how the joints and transmission of a parallel leg contribute to the friction measured at its motors.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="site.js" defer></script>
 </head>
 <body id="top" class="study">
@@ -22,8 +22,8 @@
 <main id="main"><article class="content">
     <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Dynamics</div>
     <h1>Constraint-aware friction identification</h1>
-    <p class="lede">A motor on a parallel leg feels friction from its own shaft, the passive joints and the transmission.</p>
-    <figure class="rig"><div class="pair"><video muted playsinline controls preload="metadata" aria-label="Kinematics of the parallel linkage" poster="assets/linkage-cad.jpg" src="assets/linkage-cad.mp4">Kinematics of the parallel linkage</video><video muted playsinline controls preload="metadata" aria-label="A guided single-leg hop on a test stand" poster="assets/linkage-jump.jpg" src="assets/linkage-jump.mp4">A guided single-leg hop on a test stand</video></div><figcaption>A model of the linkage and a guided hop on a leg test stand. These clips show the mechanism. Friction was measured separately using velocity sweeps.</figcaption></figure><h2>What the motor measures</h2><p>A single friction curve fitted at the motor mixes several sources of resistance. The constraints of the linkage determine how motion at passive joints contributes to the torque measured at each actuator.</p><h2>Separating the components</h2><p>We used the closed-chain velocity relationships to express active-joint, passive-joint and transmission friction in the motor coordinates. We checked the decomposition by reconstructing the measured friction curves at the hip and knee.</p><figure class="narrow"><img class="" src="assets/chirp.png" alt="Joint velocity commands, friction torque and sweep speed plotted against time." decoding="async"><figcaption>We swept joint speeds from 0.01 to 2 rad/s and recorded position, velocity and torque at 1 kHz.</figcaption></figure><h2>Reconstruction accuracy</h2><p>At the hip, friction prediction RMSE was <b>19.36% lower</b> than with a direct Stribeck curve fit. At the knee, the two fits differed by only 0.213 mN·m in RMSE. The decomposition also tells us where the resistance comes from.</p></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Dynamics">
+    <p class="lede">I co-authored a study on how the joints and transmission of a parallel leg contribute to the friction measured at its motors.</p>
+    <figure class="narrow"><img class="" src="assets/chirp.png" alt="Joint velocity commands, friction torque and sweep speed plotted against time." decoding="async"><figcaption>Commanded joint velocity and measured friction torque during a sweep.</figcaption></figure><dl class="findings"><div><dt>Model</dt><dd>We used the linkage’s velocity constraints to express friction from the actuated joints, passive joints and transmission in motor coordinates.</dd></div><div><dt>Experiment</dt><dd>We swept joint speeds from 0.01 to 2 rad/s and recorded position, velocity and torque at <b>1 kHz</b>. We then reconstructed the hip and knee friction curves.</dd></div><div><dt>Results</dt><dd>Compared with a direct Stribeck fit, our model reduced hip friction torque RMSE by <b>19.36%</b>. At the knee, the two estimates differed by just 0.213 mN·m in RMSE.</dd></div></dl><details class="supplement"><summary>Leg mechanism in motion</summary><figure class="rig"><div class="pair"><video muted playsinline controls preload="metadata" aria-label="Kinematics of the parallel linkage" poster="assets/linkage-cad.jpg" src="assets/linkage-cad.mp4">Kinematics of the parallel linkage</video><video muted playsinline controls preload="metadata" aria-label="A guided single-leg hop on a test stand" poster="assets/linkage-jump.jpg" src="assets/linkage-jump.mp4">A guided single-leg hop on a test stand</video></div><figcaption>Linkage motion and a guided hop. We measured friction in a separate velocity sweep.</figcaption></figure></details></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Dynamics">
       <div class="paper-title">Constraint-Aware Friction Identification for Parallel Robot Legs: Toward More Physically Faithful Simulation</div>
       <div class="authors">Jihwan Lee, <b>Jangho Kim</b>, Sehoon Oh</div>
       <div class="venue">IEEE/ASME AIM 2026</div>

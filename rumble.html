@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUMBLE · Heat-aware locomotion — Jangho Kim</title>
-<meta name="description" content="What should a quadruped change about its gait when one knee motor is running hotter than the others?">
+<meta name="description" content="I studied how a quadruped can shift load away from an overheating motor by changing its posture and gait.">
 <meta name="author" content="Jangho Kim">
 <meta name="theme-color" content="#fdfcf9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RUMBLE · Heat-aware locomotion — Jangho Kim">
-<meta property="og:description" content="What should a quadruped change about its gait when one knee motor is running hotter than the others?">
+<meta property="og:description" content="I studied how a quadruped can shift load away from an overheating motor by changing its posture and gait.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="site.js" defer></script>
 </head>
 <body id="top" class="study">
@@ -22,8 +22,8 @@
 <main id="main"><article class="content">
     <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Learning</div>
     <h1>RUMBLE · Heat-aware locomotion</h1>
-    <p class="lede">What should a quadruped change about its gait when one knee motor is running hotter than the others?</p>
-    <figure class=""><img class="" src="assets/thermal-model.png" alt="Thermal locomotion modulator and a fixed base locomotion policy." decoding="async"><figcaption>Motor temperatures feed into a high-level policy that selects posture and gait parameters.</figcaption></figure><h2>Changing the gait</h2><p>We first trained a policy to walk with different body angles, step frequencies and foot contact durations. We then froze it and trained a second policy that reads the motor temperatures and chooses how the robot should walk.</p><h2>One hot knee</h2><p>In a simulated trial with a hot right rear knee, the current at that joint fell by <b>50.0%</b> and its RMS torque fell by <b>52.8%</b> relative to the same joint under normal initial temperatures.</p><figure class=""><img class="" src="assets/rumble.png" alt="Current and torque fall as initial motor temperature increases, while tracking error rises." decoding="async"><figcaption>Current, RMS torque and locomotion commands across the simulated temperature sweep.</figcaption></figure><h2>When all motors start hot</h2><p>Raising every motor’s initial temperature from 70 °C to 110 °C in simulation reduced mean current by 11.4% and RMS torque by 15.7%. The robot followed its commanded velocity less closely. These tests quantify a trade-off between actuator effort and tracking accuracy.</p></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Learning">
+    <p class="lede">I studied how a quadruped can shift load away from an overheating motor by changing its posture and gait.</p>
+    <figure class=""><img class="" src="assets/thermal-model.png" alt="Thermal locomotion modulator and a fixed base locomotion policy." decoding="async"><figcaption>Motor temperatures feed into a high-level policy that selects posture and gait parameters.</figcaption></figure><dl class="findings"><div><dt>Policy design</dt><dd>We trained a walking policy, then fixed its weights. A second policy used motor temperatures to adjust body pitch, step frequency and ground contact time.</dd></div><div><dt>One hot knee</dt><dd>When only the right rear knee started hot in simulation, it drew <b>50% less current</b> and produced <b>52.8% less RMS torque</b> than the same knee in the normal-temperature trial.</dd></div><div><dt>All motors hot</dt><dd>Raising all initial temperatures from 70 °C to 110 °C reduced mean current by <b>11.4%</b>. The robot followed speed commands less accurately.</dd></div></dl><figure class=""><img class="" src="assets/rumble.png" alt="Current and torque fall as initial motor temperature increases, while tracking error rises." decoding="async"><figcaption>Current, RMS torque and locomotion commands across the simulated temperature sweep.</figcaption></figure></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Learning">
       <div class="paper-title">RUMBLE: Reinforcement Learning-Based Risk-Aware Unified Motor-Load Balancing and Locomotion Adaptation for Thermal Endurance in Quadruped Robots</div>
       <div class="authors"><b>Jangho Kim</b>, Jinsong Hong, Sehoon Oh</div>
       <div class="venue">ICCAS 2026</div>

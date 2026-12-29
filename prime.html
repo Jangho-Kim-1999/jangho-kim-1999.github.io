@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real-time software for DGIST PRIME — Jangho Kim</title>
-<meta name="description" content="On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.">
+<meta name="description" content="I built the control GUI and ROS 2 interface for PRIME, our 25 kg, 12-joint quadruped.">
 <meta name="author" content="Jangho Kim">
 <meta name="theme-color" content="#fdfcf9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Real-time software for DGIST PRIME — Jangho Kim">
-<meta property="og:description" content="On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.">
+<meta property="og:description" content="I built the control GUI and ROS 2 interface for PRIME, our 25 kg, 12-joint quadruped.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="site.js" defer></script>
 </head>
 <body id="top" class="study">
@@ -22,8 +22,8 @@
 <main id="main"><article class="content">
     <div class="crumb"><a href="index.html#highlights">Highlights</a> <span>/</span> Control</div>
     <h1>Real-time software for DGIST PRIME</h1>
-    <p class="lede">On a 25 kg quadruped, the operator interface, learned policy and motor controller all run at different rates.</p>
-    <figure class=""><video muted playsinline controls preload="metadata" aria-label="A control test with PRIME supported on a stand" poster="assets/quadruped-bench.jpg" src="assets/quadruped-bench.mp4">A control test with PRIME supported on a stand</video><figcaption>Testing leg motion on the bench before a free-standing run.</figcaption></figure><h2>My part in PRIME</h2><p>I developed the control GUI and a 100 Hz ROS 2 interface for joystick and operator commands. I integrated the interface with the team’s multithreaded C++ controller on the physical robot.</p><h2>Three update rates</h2><p>The interface sends commands every 10 ms. The learned policy computes joint targets every 20 ms, while the motor controller updates every millisecond. Separate threads let the motor loop continue between policy updates.</p><figure class=""><img class="" src="assets/prime.png" alt="The twelve-joint PRIME quadruped on the lab floor." decoding="async"><figcaption>DGIST PRIME, our 25 kg parallel-link quadruped.</figcaption></figure><h2>Hardware tests</h2><p>Our team trained the locomotion policy in Isaac Sim and deployed it on PRIME. We tested fast starts and stops with forward velocity commands up to <b>2.5 m/s</b>. The paper below covers the whole platform, including the mechanical design and policy.</p><figure class=""><img class="" src="assets/prime-gait.png" alt="Five frames of the quadruped moving across the lab." decoding="async"><figcaption>A sequence from the locomotion trials on hardware.</figcaption></figure></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Control">
+    <p class="lede">I built the control GUI and ROS 2 interface for PRIME, our 25 kg, 12-joint quadruped.</p>
+    <figure class=""><video muted playsinline controls preload="metadata" aria-label="A control test with PRIME supported on a stand" poster="assets/quadruped-bench.jpg" src="assets/quadruped-bench.mp4">A control test with PRIME supported on a stand</video><figcaption>Testing leg commands with PRIME supported on a stand.</figcaption></figure><dl class="findings"><div><dt>Operator input</dt><dd>I routed joystick and GUI commands through a <b>100 Hz</b> ROS 2 interface on the robot.</dd></div><div><dt>Integration</dt><dd>I connected the interface to our multithreaded C++ controller. Separate threads let the motors run at <b>1 kHz</b> while the walking policy updated joint targets at <b>50 Hz</b>.</dd></div><div><dt>Hardware tests</dt><dd>Our team deployed the policy trained in Isaac Sim and tested rapid starts and stops with speed commands up to <b>2.5 m/s</b>.</dd></div></dl><figure class=""><img class="" src="assets/prime-gait.png" alt="Five frames of the quadruped moving across the lab." decoding="async"><figcaption>A sequence from the locomotion trials on hardware.</figcaption></figure><details class="supplement"><summary>Robot photograph</summary><figure class=""><img class="" src="assets/prime.png" alt="The twelve-joint PRIME quadruped on the lab floor." decoding="async"><figcaption>DGIST PRIME on the lab floor.</figcaption></figure></details></article><section class="ref"><div class="section-title"><h2 class="label">Related paper</h2></div><article class="citation" data-topic="Control">
       <div class="paper-title">Design of DGIST PRIME: A Parallel-Linkage Quadruped Robot with Intelligent Mechanism-Aware Encoding</div>
       <div class="authors">Jinsong Hong, <b>Jangho Kim</b>, Jihwan Lee, Dohoon Kim, Jaechan Lee, Sehoon Oh</div>
       <div class="venue">ICCAS 2026</div>
